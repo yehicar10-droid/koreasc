@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de codificación y viewport móvil -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Beauty San Cristóbal | Skincare Coreano 100% Original</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Tipografías frescas, divertidas y modernas: Fredoka para títulos y Plus Jakarta Sans para lectura -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       VARIABLES DE DISEÑO (PALETA LILA + PÚRPURA FUERTE + GLASS SKIN)
+       ========================================================================= */
+    :root {
+      --purple-deep: #4c1d95;      /* Púrpura fuerte principal */
+      --purple-vibrant: #6d28d9;   /* Púrpura vibrante para CTAs */
+      --purple-royal: #7c3aed;     /* Púrpura real */
+      --lilac-bright: #a855f7;     /* Lila brillante */
+      --lilac-soft: #d8b4fe;       /* Lila suave */
+      --lilac-tint: #f3e8ff;       /* Tinte lila pastel */
+      --bg-blush: #faf5ff;         /* Fondo claro con matiz lila */
+      --ink-dark: #1e1035;         /* Texto oscuro de alto contraste */
+      --ink-muted: #5b4b78;        /* Texto secundario legible */
+      --glass-white: rgba(255, 255, 255, 0.88);
+      --border-lilac: rgba(124, 58, 237, 0.18);
+      --shadow-purple: 0 14px 34px rgba(76, 29, 149, 0.16);
+      --shadow-purple-lg: 0 22px 50px rgba(76, 29, 149, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-blush);
+      overflow-x: hidden;
+      padding-bottom: 84px; /* Espacio para barra fija móvil y globos flotantes */
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================================================
+       SECCIÓN 0: TOP BAR FIJA (URGENCIA + MULTIMONEDA USD | BS | COP)
+       ========================================================================= */
+    .top-announcement-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1040;
+      background: linear-gradient(90deg, #3b0764 0%, #6d28d9 50%, #4c1d95 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 18px rgba(59, 7, 100, 0.25);
+    }
+
+    .currency-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: #f3e8ff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .currency-btn.active {
+      background: #ffffff;
+      color: var(--purple-deep);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* =========================================================================
+       BOTONES Y BADGES EN TONOS LILA Y PÚRPURA FUERTE
+       ========================================================================= */
+    .btn-kbeauty-primary {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #9333ea 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 0.85rem 1.85rem;
+      box-shadow: 0 10px 24px rgba(109, 40, 217, 0.34);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-kbeauty-primary:hover,
+    .btn-kbeauty-primary:focus {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(76, 29, 149, 0.44);
+      filter: brightness(1.05);
+    }
+
+    .btn-kbeauty-outline {
+      background: #ffffff;
+      color: var(--purple-deep);
+      border: 2px solid var(--purple-royal);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 0.8rem 1.75rem;
+      transition: all 0.22s ease;
+    }
+
+    .btn-kbeauty-outline:hover,
+    .btn-kbeauty-outline:focus {
+      background: var(--lilac-tint);
+      color: var(--purple-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-lilac-pill {
+      background: var(--lilac-tint);
+      color: var(--purple-deep);
+      border: 1.5px solid rgba(124, 58, 237, 0.28);
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .btn-lilac-pill:hover,
+    .btn-lilac-pill.active {
+      background: var(--purple-deep);
+      color: #ffffff;
+      border-color: var(--purple-deep);
+    }
+
+    .badge-lilac {
+      background: var(--lilac-tint);
+      color: var(--purple-deep);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================================
+       SECCIÓN 1: HERO SECTION (GLASS SKIN + LILA/PÚRPURA)
+       ========================================================================= */
+    .hero-section {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(192, 132, 252, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(109, 40, 217, 0.22) 0%, transparent 48%),
+        linear-gradient(165deg, #fdfaff 0%, #f3e8ff 52%, #ede9fe 100%);
+      padding: 2.5rem 0 3.75rem;
+      position: relative;
+    }
+
+    .hero-visual-frame {
+      background: linear-gradient(145deg, #ffffff 0%, #f5ecff 100%);
+      border-radius: 28px;
+      padding: 14px;
+      border: 2px solid rgba(124, 58, 237, 0.2);
+      box-shadow: var(--shadow-purple-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .hero-floating-tag {
+      position: absolute;
+      bottom: 26px;
+      left: 26px;
+      right: 26px;
+      background: rgba(30, 16, 53, 0.84);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.75);
+      animation: pulseLilac 1.8s infinite;
+      display: inline-block;
+    }
+
+    @keyframes pulseLilac {
+      0% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(192, 132, 252, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0); }
+    }
+
+    /* =========================================================================
+       TARJETAS, QUIZ, CATÁLOGO Y PRUEBA SOCIAL
+       ========================================================================= */
+    .k-card {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1.5px solid var(--border-lilac);
+      box-shadow: var(--shadow-purple);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .k-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-purple-lg);
+      border-color: rgba(124, 58, 237, 0.42);
+    }
+
+    .quiz-box {
+      background: linear-gradient(155deg, #ffffff 0%, #faf5ff 60%, #f3e8ff 100%);
+      border-radius: 28px;
+      border: 2px solid rgba(109, 40, 217, 0.24);
+      box-shadow: var(--shadow-purple-lg);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      color: var(--ink-dark);
+      border: 2px solid rgba(124, 58, 237, 0.18);
+      border-radius: 18px;
+      padding: 0.95rem 1.15rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--purple-royal);
+      background: var(--lilac-tint);
+      transform: translateX(3px);
+    }
+
+    .quiz-option-btn.selected {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-color: var(--purple-deep);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+    }
+
+    .product-img-wrap {
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      background: #f5ecff;
+      position: relative;
+    }
+
+    .product-img-wrap img,
+    .product-img-wrap svg {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-pill {
+      background: #faf5ff;
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      border-radius: 14px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.84rem;
+    }
+
+    .ugc-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid var(--border-lilac);
+      box-shadow: var(--shadow-purple);
+    }
+
+    .wa-bubble-mock {
+      background: #f5efff;
+      border-left: 4px solid var(--purple-vibrant);
+      border-radius: 16px;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Acordeón FAQ personalizado */
+    .accordion-button:not(.collapsed) {
+      background: var(--lilac-tint);
+      color: var(--purple-deep);
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.22);
+    }
+
+    /* Cierre final púrpura intenso */
+    .closing-banner {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 52%, #7e22ce 100%);
+      color: #ffffff;
+      border-radius: 30px;
+      box-shadow: var(--shadow-purple-lg);
+    }
+
+    /* =========================================================================
+       ELEMENTOS PERSISTENTES: STICKY BAR INFERIOR + GLOBOS WHATSAPP & INSTAGRAM
+       ========================================================================= */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 2px solid rgba(124, 58, 237, 0.22);
+      box-shadow: 0 -8px 26px rgba(76, 29, 149, 0.14);
+      padding: 0.65rem 0.9rem;
+      transform: translateY(105%);
+      transition: transform 0.28s ease;
+    }
+
+    .sticky-bottom-bar.visible {
+      transform: translateY(0);
+    }
+
+    /* Contenedor de globos flotantes: WhatsApp (+5804247407957) e Instagram (@jehicar10) */
+    .floating-social-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 86px;
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      transition: bottom 0.25s ease;
+    }
+
+    .floating-social-stack.bar-hidden {
+      bottom: 20px;
+    }
+
+    .social-bubble-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-bubble-btn:hover {
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .ig-bubble {
+      background: linear-gradient(135deg, #701a75 0%, #9333ea 50%, #c026d3 100%);
+      box-shadow: 0 10px 24px rgba(147, 51, 234, 0.38);
+    }
+
+    .wa-bubble {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 60%, #22c55e 100%);
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.4);
+    }
+
+    .online-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 575.98px) {
+      .social-bubble-label {
+        display: none;
+      }
+      .social-bubble-btn {
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .social-bubble-btn i {
+        font-size: 1.45rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       SECCIÓN 0: BARRA SUPERIOR FIJA (TOP BAR) + SELECTOR MULTIMONEDA
+       ======================================================================= -->
+  <header class="top-announcement-bar py-2">
+    <div class="container-xxl">
+      <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-2">
+        <div class="text-center text-lg-start small fw-semibold">
+          <i class="bi bi-sparkles me-1"></i>
+          100% Originales de Corea del Sur | Delivery Express HOY en San Cristóbal y envíos nacionales (MRW/Zoom) | Muestras gratis en cada pedido.
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="small opacity-75 d-none d-sm-inline">Moneda:</span>
+          <div class="currency-switcher" role="group" aria-label="Selector de moneda">
+            <button type="button" class="currency-btn active" data-currency="USD" onclick="setCurrency('USD')">USD $</button>
+            <button type="button" class="currency-btn" data-currency="BS" onclick="setCurrency('BS')">BS</button>
+            <button type="button" class="currency-btn" data-currency="COP" onclick="setCurrency('COP')">COP</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold text-purple px-3 py-1 position-relative" style="color: var(--purple-deep);" onclick="openCartModal()">
+            <i class="bi bi-bag-heart-fill me-1"></i>
+            Carrito (<span id="topCartCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       SECCIÓN 1: HERO SECTION (PORTADA PRINCIPAL - ABOVE THE FOLD)
+       ======================================================================= -->
+  <section class="hero-section">
+    <div class="container-xxl">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <span class="badge-lilac">
+              <span class="pulse-dot"></span>
+              Stock Real en San Cristóbal • Barrio Obrero
+            </span>
+            <span class="badge-lilac">
+              <i class="bi bi-shield-check-fill"></i>
+              Importación Directa Corea
+            </span>
+          </div>
+
+          <h1 class="display-5 fw-bold mb-3" style="color: var(--purple-deep); line-height: 1.12;">
+            Logra una piel luminosa y libre de imperfecciones con Skincare Coreano 100% Original <span class="fs-4 fw-semibold d-block mt-2" style="color: var(--purple-vibrant);">(sin gastar de más en productos que no son para ti).</span>
+          </h1>
+
+          <p class="lead mb-4" style="color: var(--ink-muted); font-size: 1.08rem;">
+            Olvídate de las imitaciones y las rutinas complicadas. Descubre en 60 segundos los productos exactos que tu piel necesita para el clima de nuestra ciudad, con entrega inmediata en San Cristóbal y envíos a toda Venezuela.
+          </p>
+
+          <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+            <a href="#quiz-piel" class="btn btn-kbeauty-primary btn-lg">
+              <i class="bi bi-stars me-2"></i>Descubre tu Rutina Ideal (Test Gratis)
+            </a>
+            <a href="#catalogo-curado" class="btn btn-kbeauty-outline btn-lg">
+              Ver Kits Más Vendidos
+            </a>
+          </div>
+
+          <div class="row g-2 small fw-semibold" style="color: var(--ink-dark);">
+            <div class="col-12">
+              <div class="p-3 rounded-4 bg-white border" style="border-color: var(--border-lilac) !important;">
+                <div class="d-flex align-items-start gap-2 mb-1">
+                  <i class="bi bi-check-square-fill mt-1" style="color: var(--purple-royal);"></i>
+                  <span>Stock real garantizado en San Cristóbal (Sin esperas ni "agotados" sorpresa).</span>
+                </div>
+                <div class="d-flex align-items-start gap-2">
+                  <i class="bi bi-wallet2 mt-1" style="color: var(--purple-royal);"></i>
+                  <span>Aceptamos Zelle, Binance, Pago Móvil, Efectivo y Nequi.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <!-- Ilustración fotográfica realista de textura Glass Skin, esencia acuosa y protector solar sin rastro blanco -->
+          <div class="hero-visual-frame">
+            <svg class="hero-photo-canvas" viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fotografía editorial de piel luminosa Glass Skin y texturas de skincare coreano en tonos lila y púrpura">
+              <defs>
+                <radialGradient id="bgGlow" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f5e8ff" />
+                  <stop offset="55%" stop-color="#e9d5ff" />
+                  <stop offset="100%" stop-color="#c4b5fd" />
+                </radialGradient>
+                <linearGradient id="skinGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#f7d5c1" />
+                  <stop offset="52%" stop-color="#eab89d" />
+                  <stop offset="100%" stop-color="#d49b7e" />
+                </linearGradient>
+                <radialGradient id="glassHighlight" cx="35%" cy="28%" r="40%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="60%" stop-color="#f3e8ff" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="essenceDrop" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                  <stop offset="65%" stop-color="#e9d5ff" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#c084fc" stop-opacity="0.45" />
+                </linearGradient>
+                <linearGradient id="bottlePurple" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5b21b6" />
+                  <stop offset="45%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#4c1d95" />
+                </linearGradient>
+                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#4c1d95" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <!-- Fondo fotográfico estudio lila -->
+              <rect width="600" height="640" fill="url(#bgGlow)" />
+              <circle cx="490" cy="115" r="95" fill="#ffffff" opacity="0.32" />
+              <circle cx="95" cy="520" r="120" fill="#a855f7" opacity="0.14" />
+
+              <!-- Rostro y cuello con acabado Glass Skin luminoso -->
+              <g filter="url(#softShadow)">
+                <!-- Cuello y hombros -->
+                <path d="M225,380 C225,445 205,495 110,545 L110,640 L490,640 L490,545 C395,495 375,445 375,380 Z" fill="url(#skinGrad)" />
+                <!-- Sombra suave bajo mandíbula -->
+                <path d="M222,350 C255,415 345,415 378,350 C350,395 250,395 222,350 Z" fill="#b87b60" opacity="0.35" />
+                <!-- Rostro ovalado -->
+                <path d="M188,215 C188,118 240,75 300,75 C360,75 412,118 412,215 C412,305 362,388 300,388 C238,388 188,305 188,215 Z" fill="url(#skinGrad)" />
+                <!-- Brillo Glass Skin en pómulo, frente y puente nasal -->
+                <ellipse cx="246" cy="242" rx="38" ry="20" transform="rotate(-12 246 242)" fill="url(#glassHighlight)" />
+                <ellipse cx="354" cy="242" rx="38" ry="20" transform="rotate(12 354 242)" fill="url(#glassHighlight)" />
+                <ellipse cx="300" cy="138" rx="54" ry="22" fill="url(#glassHighlight)" />
+                <path d="M297,185 L303,185 L302,258 L298,258 Z" fill="#ffffff" opacity="0.45" />
+
+                <!-- Cejas naturales -->
+                <path d="M216,196 C236,184 264,186 280,194" stroke="#5a382c" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.78" />
+                <path d="M320,194 C336,186 364,184 384,196" stroke="#5a382c" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.78" />
+
+                <!-- Ojos serenos con destello -->
+                <path d="M226,216 C240,206 260,206 274,216 C260,223 240,223 226,216 Z" fill="#3b231b" />
+                <circle cx="250" cy="215" r="5.5" fill="#291711" />
+                <circle cx="248" cy="213" r="2" fill="#ffffff" />
+
+                <path d="M326,216 C340,206 360,206 374,216 C360,223 340,223 326,216 Z" fill="#3b231b" />
+                <circle cx="350" cy="215" r="5.5" fill="#291711" />
+                <circle cx="348" cy="213" r="2" fill="#ffffff" />
+
+                <!-- Rubor lila rosado sutil en mejillas -->
+                <ellipse cx="242" cy="248" rx="24" ry="11" fill="#e879f9" opacity="0.22" />
+                <ellipse cx="358" cy="248" rx="24" ry="11" fill="#e879f9" opacity="0.22" />
+
+                <!-- Nariz suave -->
+                <path d="M294,256 C297,264 303,264 306,256" stroke="#b3755a" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+                <!-- Labios hidratados con brillo -->
+                <path d="M276,304 C288,298 312,298 324,304 C312,315 288,315 276,304 Z" fill="#d97a7e" />
+                <path d="M284,302 C294,299 306,299 316,302" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7" />
+              </g>
+
+              <!-- Frasco de esencia/sérum coreano y swatch cremoso sin rastro blanco -->
+              <g filter="url(#softShadow)">
+                <rect x="430" y="340" width="96" height="155" rx="22" fill="url(#bottlePurple)" />
+                <rect x="444" y="378" width="68" height="72" rx="10" fill="#ffffff" opacity="0.92" />
+                <text x="478" y="408" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#4c1d95">K-GLOW</text>
+                <text x="478" y="426" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#7c3aed">CENTELLA +</text>
+                <text x="478" y="439" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#7c3aed">HYALURONIC</text>
+                <rect x="454" y="308" width="48" height="34" rx="8" fill="#ede9fe" />
+                <rect x="467" y="274" width="22" height="36" rx="10" fill="#6d28d9" />
+              </g>
+
+              <!-- Gotas de esencia acuosa y textura cremosa translúcida -->
+              <path d="M128,315 C128,285 154,252 154,252 C154,252 180,285 180,315 C180,331 168,342 154,342 C140,342 128,331 128,315 Z" fill="url(#essenceDrop)" stroke="#ffffff" stroke-width="2" />
+              <ellipse cx="145" cy="296" rx="5" ry="12" transform="rotate(-14 145 296)" fill="#ffffff" opacity="0.8" />
+              <circle cx="105" cy="368" r="14" fill="url(#essenceDrop)" stroke="#ffffff" stroke-width="1.5" />
+            </svg>
+
+            <div class="hero-floating-tag d-flex align-items-center justify-content-between gap-2">
+              <div>
+                <div class="fw-bold small" style="color: #e9d5ff;">Textura Ligera • Clima Cálido & Húmedo</div>
+                <div class="small text-white-50">Absorción rápida • Sin rastro blanco • Batch verificable</div>
+              </div>
+              <span class="badge rounded-pill px-3 py-2" style="background: #9333ea; color: #fff;">Glass Skin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 2: AGITACIÓN DEL PROBLEMA Y AUTORIDAD (3 BLOQUES DOLOR VS SOLUCIÓN)
+       ======================================================================= -->
+  <section class="py-5">
+    <div class="container-xxl">
+      <div class="text-center max-w-2xl mx-auto mb-5">
+        <span class="badge-lilac mb-2"><i class="bi bi-shield-lock-fill"></i> Diagnóstico Local San Cristóbal</span>
+        <h2 class="display-6 fw-bold" style="color: var(--purple-deep);">
+          ¿Cansada de comprar productos virales que no te dan resultados?
+        </h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;">
+          Identificamos los 3 errores más frecuentes en el mercado actual y creamos una curaduría segura para tu piel y nuestro clima.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Bloque 1 -->
+        <div class="col-md-4">
+          <div class="k-card h-100 p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: #fae8ff; color: #701a75;">01 • Autenticidad</span>
+                <i class="bi bi-patch-check-fill fs-3" style="color: var(--purple-royal);"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-3" style="color: var(--purple-deep);">El miedo a las réplicas</h3>
+              <p class="small mb-3 p-3 rounded-3" style="background: #fdf4ff; color: var(--ink-dark);">
+                <strong>Problema:</strong> El mercado está inundado de imitaciones que dañan tu barrera cutánea.
+              </p>
+            </div>
+            <p class="small mb-0 p-3 rounded-3" style="background: #f3e8ff; color: var(--purple-deep);">
+              <strong>Nuestra Garantía:</strong> Importación directa con códigos de lote verificables y fecha de vencimiento visible.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque 2 -->
+        <div class="col-md-4">
+          <div class="k-card h-100 p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: #fae8ff; color: #701a75;">02 • Clima Tropical</span>
+                <i class="bi bi-droplets-half fs-3" style="color: var(--purple-royal);"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-3" style="color: var(--purple-deep);">Fórmulas pesadas para nuestro clima</h3>
+              <p class="small mb-3 p-3 rounded-3" style="background: #fdf4ff; color: var(--ink-dark);">
+                <strong>Problema:</strong> Cremas densas que obstruyen poros con la humedad.
+              </p>
+            </div>
+            <p class="small mb-0 p-3 rounded-3" style="background: #f3e8ff; color: var(--purple-deep);">
+              <strong>Nuestra Garantía:</strong> Curaduría especializada en texturas ligeras (Centella Asiática, Ácido Hialurónico, Mucina) ideales para clima tropical.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque 3 -->
+        <div class="col-md-4">
+          <div class="k-card h-100 p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: #fae8ff; color: #701a75;">03 • Orden AM / PM</span>
+                <i class="bi bi-journal-check fs-3" style="color: var(--purple-royal);"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-3" style="color: var(--purple-deep);">Parálisis por análisis</h3>
+              <p class="small mb-3 p-3 rounded-3" style="background: #fdf4ff; color: var(--ink-dark);">
+                <strong>Problema:</strong> No sabes si aplicar primero el tónico, la esencia o el sérum.
+              </p>
+            </div>
+            <p class="small mb-0 p-3 rounded-3" style="background: #f3e8ff; color: var(--purple-deep);">
+              <strong>Nuestra Garantía:</strong> Cada pedido incluye una guía impresa/digital con el orden exacto AM/PM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 3: QUIZ INTERACTIVO DE DIAGNÓSTICO DE PIEL (4 CLICS)
+       ======================================================================= -->
+  <section id="quiz-piel" class="py-5">
+    <div class="container-xxl">
+      <div class="quiz-box p-4 p-md-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="text-center mb-4">
+              <span class="badge-lilac mb-2"><i class="bi bi-magic"></i> Motor de Diagnóstico Personalizado</span>
+              <h2 class="display-6 fw-bold mb-2" style="color: var(--purple-deep);">
+                Arma tu Rutina Coreana en 4 Clics
+              </h2>
+              <p class="text-muted mb-0">
+                Responde 4 preguntas rápidas y obtén tu Kit de Rutina con <strong>15% de ahorro + 2 muestras de regalo</strong>.
+              </p>
+            </div>
+
+            <!-- Barra de progreso del quiz -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between small fw-bold mb-1" style="color: var(--purple-deep);">
+                <span id="quizStepLabel">Paso 1 de 4</span>
+                <span id="quizProgressPercent">25%</span>
+              </div>
+              <div class="progress rounded-pill" style="height: 10px; background: rgba(124, 58, 237, 0.14);">
+                <div id="quizProgressBar" class="progress-bar rounded-pill" role="progressbar" style="width: 25%; background: linear-gradient(90deg, #6d28d9, #a855f7);"></div>
+              </div>
+            </div>
+
+            <!-- Contenedor dinámico de preguntas o resultado -->
+            <div id="quizDynamicArea"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 4: CATÁLOGO CURADO - "FAVORITOS VIRALES & KITS LISTOS"
+       ======================================================================= -->
+  <section id="catalogo-curado" class="py-5">
+    <div class="container-xxl">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="badge-lilac mb-2"><i class="bi bi-stars"></i> Stock Verificado en San Cristóbal</span>
+          <h2 class="display-6 fw-bold mb-1" style="color: var(--purple-deep);">
+            Favoritos Virales &amp; Kits Listos
+          </h2>
+          <p class="text-muted mb-0">
+            Precios transparentes en <strong id="currencyIndicatorLabel">USD $</strong> con conversión instantánea.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-lilac-pill active px-3 py-2" data-filter="all" onclick="filterCatalog('all', this)">Todos (6)</button>
+          <button type="button" class="btn btn-sm btn-lilac-pill px-3 py-2" data-filter="kit" onclick="filterCatalog('kit', this)">Kits Completos</button>
+          <button type="button" class="btn btn-sm btn-lilac-pill px-3 py-2" data-filter="humido" onclick="filterCatalog('humido', this)">Ideal Clima Húmedo</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 5: PRUEBA SOCIAL HIPERLOCAL Y VERIFICABLE
+       ======================================================================= -->
+  <section class="py-5" style="background: linear-gradient(180deg, rgba(243, 232, 255, 0.55) 0%, rgba(250, 245, 255, 0.9) 100%);">
+    <div class="container-xxl">
+      <div class="row align-items-center justify-content-between g-3 mb-4">
+        <div class="col-lg-7">
+          <span class="badge-lilac mb-2"><i class="bi bi-heart-fill"></i> Comunidad Real Táchira &amp; Venezuela</span>
+          <h2 class="display-6 fw-bold mb-1" style="color: var(--purple-deep);">
+            4.9/5 basado en +350 clientas felices en Táchira y toda Venezuela.
+          </h2>
+          <p class="text-muted mb-0">
+            Filtra reseñas verificadas por tipo de piel y revisa experiencias reales de entrega y uso.
+          </p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <button type="button" class="btn btn-lilac-pill active px-3 py-2" data-skin="Piel Grasa" onclick="filterReviews('Piel Grasa', this)">Piel Grasa</button>
+          <button type="button" class="btn btn-lilac-pill px-3 py-2" data-skin="Piel con Acné" onclick="filterReviews('Piel con Acné', this)">Piel con Acné</button>
+          <button type="button" class="btn btn-lilac-pill px-3 py-2" data-skin="Piel Sensible" onclick="filterReviews('Piel Sensible', this)">Piel Sensible</button>
+        </div>
+      </div>
+
+      <!-- Reseñas filtrables por tipo de piel -->
+      <div id="filteredReviewsRow" class="row g-3 mb-5"></div>
+
+      <!-- 3 Videos Cortos UGC (Estilo TikTok/Reels - 15 seg) + Capturas de WhatsApp -->
+      <h3 class="h4 fw-bold mb-3" style="color: var(--purple-deep);">
+        <i class="bi bi-play-circle-fill me-2" style="color: var(--purple-royal);"></i>
+        Unboxings y Aplicaciones Locales (UGC 15s)
+      </h3>
+      <div class="row g-4 mb-5">
+        <!-- UGC 1 -->
+        <div class="col-md-4">
+          <div class="ugc-card h-100">
+            <div class="position-relative">
+              <svg viewBox="0 0 400 300" class="w-100 d-block" style="height: 220px; object-fit: cover;" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#ede9fe" />
+                <circle cx="200" cy="145" r="88" fill="#f5d0fe" opacity="0.55" />
+                <rect x="115" y="75" width="170" height="150" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="200" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="#4c1d95">UNBOXING BARRIO OBRERO</text>
+                <text x="200" y="144" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#5b4b78">Caja sellada + 2 sobres muestra</text>
+                <rect x="145" y="162" width="110" height="34" rx="17" fill="#6d28d9" />
+                <text x="200" y="184" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" fill="#ffffff">▶ 0:15 REEL</text>
+              </svg>
+              <span class="badge position-absolute top-0 start-0 m-3 rounded-pill" style="background: var(--purple-deep);">@valeria.sc • 15s</span>
+            </div>
+            <div class="p-3">
+              <div class="fw-bold small mb-1" style="color: var(--purple-deep);">Entrega en 2 horas en San Cristóbal</div>
+              <p class="small text-muted mb-0">"Llegó súper protegido con sus muestras gratis y código de lote original en la caja."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- UGC 2 -->
+        <div class="col-md-4">
+          <div class="ugc-card h-100">
+            <div class="position-relative">
+              <svg viewBox="0 0 400 300" class="w-100 d-block" style="height: 220px; object-fit: cover;" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#f3e8ff" />
+                <circle cx="200" cy="145" r="88" fill="#c084fc" opacity="0.32" />
+                <rect x="115" y="75" width="170" height="150" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="200" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="#4c1d95">SWATCH SIN RASTRO</text>
+                <text x="200" y="144" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#5b4b78">Protector solar ligero al mediodía</text>
+                <rect x="145" y="162" width="110" height="34" rx="17" fill="#7c3aed" />
+                <text x="200" y="184" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" fill="#ffffff">▶ 0:15 TIKTOK</text>
+              </svg>
+              <span class="badge position-absolute top-0 start-0 m-3 rounded-pill" style="background: var(--purple-deep);">@camila.tachira • 15s</span>
+            </div>
+            <div class="p-3">
+              <div class="fw-bold small mb-1" style="color: var(--purple-deep);">Cero sensación pesada con el calor</div>
+              <p class="small text-muted mb-0">"Se absorbe al instante y no deja tono grisáceo ni en fotos bajo el sol."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- UGC 3 -->
+        <div class="col-md-4">
+          <div class="ugc-card h-100">
+            <div class="position-relative">
+              <svg viewBox="0 0 400 300" class="w-100 d-block" style="height: 220px; object-fit: cover;" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#ede9fe" />
+                <circle cx="200" cy="145" r="88" fill="#a855f7" opacity="0.28" />
+                <rect x="115" y="75" width="170" height="150" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <text x="200" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="#4c1d95">RUTINA 15 DÍAS DESPUÉS</text>
+                <text x="200" y="144" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#5b4b78">Piel calmada y más uniforme</text>
+                <rect x="145" y="162" width="110" height="34" rx="17" fill="#5b21b6" />
+                <text x="200" y="184" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" fill="#ffffff">▶ 0:15 REEL</text>
+              </svg>
+              <span class="badge position-absolute top-0 start-0 m-3 rounded-pill" style="background: var(--purple-deep);">@andreina.ve • 15s</span>
+            </div>
+            <div class="p-3">
+              <div class="fw-bold small mb-1" style="color: var(--purple-deep);">Guía AM/PM clara desde el día 1</div>
+              <p class="small text-muted mb-0">"En dos semanas noté la textura mucho más suave y menos rojeces."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capturas de WhatsApp Reales -->
+      <h3 class="h4 fw-bold mb-3" style="color: var(--purple-deep);">
+        <i class="bi bi-whatsapp me-2 text-success"></i>
+        Capturas de WhatsApp de Clientas en San Cristóbal y Venezuela
+      </h3>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="wa-bubble-mock h-100">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="small" style="color: var(--purple-deep);">Mariana R. • San Cristóbal</strong>
+              <span class="badge rounded-pill" style="background: var(--purple-royal);">Delivery Express</span>
+            </div>
+            <p class="mb-1">"Hola chica! Ya recibí mi kit en Pueblo Nuevo, súper rápido. Probé la esencia hoy y no deja nada grasosa."</p>
+            <small class="text-muted">✓✓ Verificado por WhatsApp • Hace 3 días</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="wa-bubble-mock h-100">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="small" style="color: var(--purple-deep);">Daniela G. • Valencia</strong>
+              <span class="badge rounded-pill" style="background: var(--purple-royal);">Envío Nacional</span>
+            </div>
+            <p class="mb-1">"Me llegó en 48h bien embalado con burbujas y hasta me enviaron guía del orden AM/PM. ¡A los 15 días mi piel cambió!"</p>
+            <small class="text-muted">✓✓ Verificado por WhatsApp • Hace 5 días</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="wa-bubble-mock h-100">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="small" style="color: var(--purple-deep);">Sofía M. • Barrio Obrero</strong>
+              <span class="badge rounded-pill" style="background: var(--purple-royal);">15 Días de Uso</span>
+            </div>
+            <p class="mb-1">"Gracias por asesorarme antes de comprar, el tónico de centella me calmó las rojeces del calor al instante."</p>
+            <small class="text-muted">✓✓ Verificado por WhatsApp • Hace 1 semana</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 6: TRANSPARENCIA LOGÍSTICA, PAGOS Y GARANTÍAS (4 PILARES)
+       ======================================================================= -->
+  <section class="py-5">
+    <div class="container-xxl">
+      <div class="text-center mb-5">
+        <span class="badge-lilac mb-2"><i class="bi bi-shield-check"></i> Cero Fricción y Confianza Total</span>
+        <h2 class="display-6 fw-bold" style="color: var(--purple-deep);">
+          Pagos, Logística y Garantías sin Sorpresas
+        </h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Pilar 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="k-card h-100 p-4">
+            <div class="mb-3 fs-2" style="color: var(--purple-royal);"><i class="bi bi-credit-card-2-front-fill"></i></div>
+            <h3 class="h5 fw-bold" style="color: var(--purple-deep);">1. Pagos Multimonedas Sin Fricción</h3>
+            <p class="small text-muted mb-0">
+              Zelle, Binance Pay (USDT), Pago Móvil / Transferencia Bs, Efectivo USD/COP (en San Cristóbal) y Nequi / Bancolombia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="k-card h-100 p-4">
+            <div class="mb-3 fs-2" style="color: var(--purple-royal);"><i class="bi bi-truck"></i></div>
+            <h3 class="h5 fw-bold" style="color: var(--purple-deep);">2. Logística Rápida y Segura</h3>
+            <p class="small text-muted mb-0">
+              <strong>San Cristóbal:</strong> Delivery el mismo día o retiro personal en nuestro punto de entrega en Barrio Obrero. <strong>Envíos Nacionales:</strong> Despachos diarios vía MRW, Zoom y Tealca con embalaje anti-impacto.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="k-card h-100 p-4">
+            <div class="mb-3 fs-2" style="color: var(--purple-royal);"><i class="bi bi-award-fill"></i></div>
+            <h3 class="h5 fw-bold" style="color: var(--purple-deep);">3. Garantía de Autenticidad y Vencimiento</h3>
+            <p class="small text-muted mb-0">
+              Todos los productos tienen más de 12 meses de vigencia y sello de importación original.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="k-card h-100 p-4">
+            <div class="mb-3 fs-2" style="color: var(--purple-royal);"><i class="bi bi-arrow-repeat"></i></div>
+            <h3 class="h5 fw-bold" style="color: var(--purple-deep);">4. Política de Protección al Cliente</h3>
+            <p class="small text-muted mb-0">
+              Garantía de reposición inmediata si algún producto sufre daños durante el traslado nacional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 7: PREGUNTAS FRECUENTES (FAQ - ACORDEÓN)
+       ======================================================================= -->
+  <section class="py-5">
+    <div class="container-xxl">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="text-center mb-4">
+            <span class="badge-lilac mb-2"><i class="bi bi-question-circle-fill"></i> Dudas Resueltas</span>
+            <h2 class="display-6 fw-bold" style="color: var(--purple-deep);">
+              Preguntas Frecuentes
+            </h2>
+          </div>
+
+          <div class="accordion rounded-4 overflow-hidden shadow-sm border" id="faqAccordion" style="border-color: var(--border-lilac) !important;">
+            <div class="accordion-item border-0 border-bottom">
+              <h3 class="accordion-header">
+                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  ¿Cómo sé que los productos son 100% originales?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Trabajamos con importación directa y proveedores oficiales de marcas coreanas, con códigos de lote (batch codes) verificables, empaques sellados y fechas de vencimiento vigentes superiores a 12 meses.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 border-bottom">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  ¿Qué pasa si tengo piel sensible o alergias?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Ofrecemos asesoría gratuita previa por WhatsApp y revisamos contigo la lista completa de ingredientes activos y botánicos antes de armar o confirmar tu rutina.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 border-bottom">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  ¿Cuánto tarda en llegar mi pedido a Caracas/Valencia/Maracaibo?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Los envíos nacionales a ciudades principales como Caracas, Valencia y Maracaibo tardan entre 24 y 72 horas hábiles a través de MRW, Zoom o Tealca con embalaje protector.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  ¿Puedo pagar al recibir en San Cristóbal?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Sí, coordinamos pago contra entrega local en San Cristóbal en efectivo (USD/COP) o Pago Móvil / Zelle / Binance al momento de la recepción, según la zona de cobertura.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 8: CIERRE FINAL Y FOOTER MINIMALISTA
+       ======================================================================= -->
+  <section class="py-4">
+    <div class="container-xxl">
+      <div class="closing-banner p-4 p-md-5 text-center">
+        <h2 class="display-6 fw-bold mb-3">
+          Tu mejor piel empieza hoy. No dejes que se agote tu rutina favorita.
+        </h2>
+        <p class="mb-4 mx-auto" style="max-width: 620px; color: #f3e8ff;">
+          Completa tu diagnóstico express y recibe atención inmediata en San Cristóbal o envío seguro a toda Venezuela.
+        </p>
+        <a href="#quiz-piel" class="btn btn-light btn-lg rounded-pill fw-bold px-4 py-3" style="color: var(--purple-deep); font-family: 'Fredoka', sans-serif;">
+          <i class="bi bi-stars me-2"></i>Hacer Test de Piel Gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pt-4 pb-3 border-top bg-white" style="border-color: var(--border-lilac) !important;">
+    <div class="container-xxl">
+      <div class="row g-4 align-items-center justify-content-between small">
+        <div class="col-md-6">
+          <div class="fw-bold fs-6 mb-1" style="color: var(--purple-deep); font-family: 'Fredoka', sans-serif;">
+            K-Beauty San Cristóbal
+          </div>
+          <div class="text-muted">
+            Punto de entrega en <strong>Barrio Obrero, San Cristóbal, Táchira</strong> • Horario: Lun–Sáb 9:00 AM – 6:30 PM
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end align-items-center">
+            <button type="button" class="btn btn-link p-0 small text-decoration-none fw-semibold" style="color: var(--purple-vibrant);" onclick="openPolicyModal('envios')">Políticas de Envío y Devolución</button>
+            <button type="button" class="btn btn-link p-0 small text-decoration-none fw-semibold" style="color: var(--purple-vibrant);" onclick="openPolicyModal('autenticidad')">Garantía de Autenticidad</button>
+            <a href="https://www.instagram.com/jehicar10/" target="_blank" rel="noopener noreferrer" class="badge-lilac text-decoration-none">
+              <i class="bi bi-instagram"></i> @jehicar10
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       ELEMENTOS PERSISTENTES: GLOBOS FLOTANTES (WHATSAPP + INSTAGRAM) Y BARRA MÓVIL
+       ======================================================================= -->
+  <div id="floatingSocialStack" class="floating-social-stack bar-hidden" aria-label="Canales de contacto directo">
+    <!-- Globo Instagram @jehicar10 -->
+    <a href="https://www.instagram.com/jehicar10/" target="_blank" rel="noopener noreferrer" class="social-bubble-btn ig-bubble" title="Síguenos en Instagram @jehicar10">
+      <i class="bi bi-instagram fs-5"></i>
+      <span class="social-bubble-label">@jehicar10</span>
+    </a>
+
+    <!-- Globo WhatsApp +5804247407957 -->
+    <a href="https://wa.me/5804247407957?text=Hola!%20Estaba%20viendo%20su%20p%C3%A1gina%20de%20Skincare%20Coreano%20y%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20para%20elegir%20mi%20rutina" target="_blank" rel="noopener noreferrer" class="social-bubble-btn wa-bubble" title="Chatea por WhatsApp +5804247407957">
+      <i class="bi bi-whatsapp fs-5"></i>
+      <span class="social-bubble-label">Asesora en línea</span>
+      <span class="online-pill d-none d-sm-inline">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Barra Inferior Fija (Sticky CTA Bar - aparece al pasar el Hero) -->
+  <div id="stickyBottomBar" class="sticky-bottom-bar">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-2">
+      <a href="#quiz-piel" class="btn btn-kbeauty-primary btn-sm py-2 px-3 flex-grow-1 text-center">
+        <i class="bi bi-stars me-1"></i>Hacer Test de Piel (1 Min)
+      </a>
+      <button type="button" class="btn btn-kbeauty-outline btn-sm py-2 px-3 flex-grow-1" onclick="openCartModal()">
+        <i class="bi bi-bag-heart me-1"></i>Ver Carrito (<span id="stickyCartCount">0</span> productos)
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL DE CARRITO Y CHECKOUT RÁPIDO EN 1 PASO
+       ======================================================================= -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header" style="background: linear-gradient(135deg, #4c1d95, #7c3aed); color: #fff;">
+          <h5 class="modal-title font-display"><i class="bi bi-bag-check-fill me-2"></i>Tu Pedido K-Beauty &amp; Checkout en 1 Paso</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="cartItemsContainer" class="mb-4"></div>
+
+          <div id="checkoutFormWrapper" class="d-none border-top pt-4">
+            <h6 class="fw-bold mb-3" style="color: var(--purple-deep);">Checkout Rápido (1 Paso) — Envío Directo</h6>
+            <form id="oneStepCheckoutForm" onsubmit="submitOrderToWhatsApp(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Nombre completo *</label>
+                  <input type="text" class="form-control rounded-3" id="custName" required placeholder="Ej. Valentina Paredes" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Teléfono / WhatsApp *</label>
+                  <input type="tel" class="form-control rounded-3" id="custPhone" required placeholder="Ej. +58 424-0000000" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Ciudad / Dirección o Punto *</label>
+                  <input type="text" class="form-control rounded-3" id="custAddress" required placeholder="Ej. Barrio Obrero / Caracas MRW" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Método de Pago *</label>
+                  <select class="form-select rounded-3" id="custPayment" required>
+                    <option value="Zelle">Zelle</option>
+                    <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
+                    <option value="Pago Móvil / Transferencia Bs">Pago Móvil / Transferencia Bs</option>
+                    <option value="Efectivo USD / COP (San Cristóbal)">Efectivo USD / COP (San Cristóbal)</option>
+                    <option value="Nequi / Bancolombia">Nequi / Bancolombia</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-bold">Adjuntar capture del pago (opcional para validación rápida)</label>
+                  <input type="file" class="form-control rounded-3" id="custReceipt" accept="image/*" />
+                </div>
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-kbeauty-primary py-3">
+                  <i class="bi bi-whatsapp me-2"></i>Confirmar Pedido por WhatsApp (+5804247407957)
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="orderConfirmationBox" class="alert alert-success rounded-4 d-none mt-3 mb-0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Políticas y Garantías -->
+  <div class="modal fade" id="policyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header" style="background: var(--purple-deep); color: #fff;">
+          <h5 class="modal-title font-display" id="policyModalTitle">Política</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body small text-muted" id="policyModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* =======================================================================
+       ESTADO GLOBAL Y TASAS DE CONVERSIÓN (USD | BS | COP)
+       ======================================================================= */
+    const CURRENCY_CONFIG = {
+      USD: { symbol: '$', rate: 1, decimals: 2, label: 'USD $' },
+      BS:  { symbol: 'Bs ', rate: 52.5, decimals: 2, label: 'Bolívares (Bs)' },
+      COP: { symbol: 'COP $', rate: 4180, decimals: 0, label: 'Pesos Colombianos (COP)' }
+    };
+
+    let currentCurrency = 'USD';
+    let cart = [];
+
+    /* =======================================================================
+       GENERADOR DE IMÁGENES FOTOGRÁFICAS REALISTAS (SVG/DATA-URL) PARA PRODUCTOS
+       ======================================================================= */
+    function createRealisticProductPhoto(title, subtitle, bottleColorA, bottleColorB, accentColor) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fdf4ff"/>
+              <stop offset="55%" stop-color="#f3e8ff"/>
+              <stop offset="100%" stop-color="#e9d5ff"/>
+            </linearGradient>
+            <linearGradient id="btl" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${bottleColorA}"/>
+              <stop offset="50%" stop-color="${bottleColorB}"/>
+              <stop offset="100%" stop-color="${bottleColorA}"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="280" fill="url(#bg)"/>
+          <ellipse cx="210" cy="236" rx="125" ry="18" fill="#4c1d95" opacity="0.14"/>
+          <!-- Frasco principal -->
+          <rect x="168" y="66" width="84" height="156" rx="18" fill="url(#btl)"/>
+          <rect x="178" y="102" width="64" height="76" rx="9" fill="#ffffff" opacity="0.95"/>
+          <text x="210" y="128" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#4c1d95">K-BEAUTY</text>
+          <text x="210" y="146" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" fill="${accentColor}">${title.slice(0, 18).toUpperCase()}</text>
+          <text x="210" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" fill="#5b4b78">100% KOREA</text>
+          <!-- Tapa -->
+          <rect x="184" y="42" width="52" height="26" rx="7" fill="#3b0764"/>
+          <!-- Swatch de textura luminosa a la derecha -->
+          <path d="M292,165 C292,138 322,115 344,130 C364,144 358,184 332,194 C308,203 292,186 292,165 Z" fill="#ffffff" opacity="0.88"/>
+          <circle cx="96" cy="176" r="20" fill="#ffffff" opacity="0.72"/>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    /* =======================================================================
+       CATÁLOGO CURADO (6 PRODUCTOS Y KITS LISTOS CON STOCK REAL)
+       ======================================================================= */
+    const PRODUCTS = [
+      {
+        id: 'kit-calma-cero-brillo',
+        name: 'Kit Calma & Cero Brillo (3 Pasos)',
+        category: 'kit',
+        priceUSD: 44.00,
+        badge: 'Ideal Clima Húmedo',
+        stockLabel: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Centella Asiática de Madagascar 100%',
+        texture: 'Acuosa, absorción en 5 segundos, cero sensación grasosa',
+        step: 'Paso 1–3: Limpiar + Calmar + Proteger (AM / PM)',
+        image: createRealisticProductPhoto('Kit Calma', 'Centella', '#5b21b6', '#8b5cf6', '#6d28d9')
+      },
+      {
+        id: 'kit-glass-skin-hidratacion',
+        name: 'Kit Glass Skin Hidratación Profunda',
+        category: 'kit',
+        priceUSD: 49.00,
+        badge: 'N°1 en Corea',
+        stockLabel: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Ácido Hialurónico Multi-Peso + Mucina',
+        texture: 'Gel-esencia fresca, jugosa, sin dejar película pesada',
+        step: 'Paso 2–4: Hidratar + Jugosidad Efecto Cristal (Día y Noche)',
+        image: createRealisticProductPhoto('Glass Skin Kit', 'Hyaluronic', '#6d28d9', '#c084fc', '#7c3aed')
+      },
+      {
+        id: 'sun-fluid-invisible',
+        name: 'Protector Solar Fluido Invisible SPF50+',
+        category: 'humido',
+        priceUSD: 19.50,
+        badge: 'Ideal Clima Húmedo',
+        stockLabel: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Extracto de Arroz + Niacinamida Calmante',
+        texture: 'Fluida ultra ligera, cero rastro blanco al mediodía',
+        step: 'Paso 4: Proteger contra UV y humedad (Uso Diario AM)',
+        image: createRealisticProductPhoto('Sun Fluid 50+', 'No White Cast', '#4c1d95', '#a855f7', '#5b21b6')
+      },
+      {
+        id: 'tonico-centella-pura',
+        name: 'Tónico Esencia Centella Purificante',
+        category: 'humido',
+        priceUSD: 18.00,
+        badge: 'N°1 en Corea',
+        stockLabel: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Centella Asiática de Madagascar 100%',
+        texture: 'Acuosa, absorción en 5 segundos, cero sensación grasosa',
+        step: 'Paso 2: Hidratar y Calmar (Uso Día y Noche)',
+        image: createRealisticProductPhoto('Centella Toner', 'Madagascar', '#581c87', '#9333ea', '#6d28d9')
+      },
+      {
+        id: 'serum-niacinamida-manchas',
+        name: 'Sérum Luminosidad & Poros 10%',
+        category: 'humido',
+        priceUSD: 21.00,
+        badge: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Niacinamida + Zinc + Vitamina B5',
+        texture: 'Sérum sedoso de rápida absorción, acabado aterciopelado',
+        step: 'Paso 3: Tratar tono desigual y brillo (AM y PM)',
+        image: createRealisticProductPhoto('Glow Serum', 'Niacinamide', '#4c1d95', '#7e22ce', '#7c3aed')
+      },
+      {
+        id: 'limpiador-espuma-suave',
+        name: 'Gel Limpiador pH Balanceado',
+        category: 'kit',
+        priceUSD: 16.50,
+        badge: 'Stock Disponible',
+        inStock: true,
+        ingredient: 'Aminoácidos Suaves + Té Verde Coreano',
+        texture: 'Espuma fina y cremosa que no reseca ni deja tirantez',
+        step: 'Paso 1: Limpiar impurezas sin alterar la barrera (AM / PM)',
+        image: createRealisticProductPhoto('ph Cleanser', 'Gentle Foam', '#6b21a8', '#c084fc', '#6d28d9')
+      }
+    ];
+
+    /* =======================================================================
+       RESEÑAS FILTRABLES POR TIPO DE PIEL (SECCIÓN 5)
+       ======================================================================= */
+    const REVIEWS_BY_SKIN = {
+      'Piel Grasa': [
+        { author: 'Karina V. • San Cristóbal', rating: '★★★★★', text: 'Con el calor de aquí mi zona T brillaba a las 11 AM; el Kit Calma & Cero Brillo controla el exceso sin resecar.' },
+        { author: 'Paola D. • Táriba', rating: '★★★★★', text: 'El protector solar fluido no deja rastro blanco ni sensación grasosa. Lo pedí en la mañana y llegó hoy mismo.' }
+      ],
+      'Piel con Acné': [
+        { author: 'Lucía M. • San Cristóbal', rating: '★★★★★', text: 'Tenía brotes y marquitas; seguir el orden AM/PM de la guía y la centella calmó la irritación desde la primera semana.' },
+        { author: 'Estefanía R. • Mérida (Envío)', rating: '★★★★★', text: '100% original con código verificable. En 15 días noté la piel mucho más limpia y equilibrada.' }
+      ],
+      'Piel Sensible': [
+        { author: 'Andrea C. • Barrio Obrero', rating: '★★★★★', text: 'Me asesoraron por WhatsApp antes de comprar y me regalaron 2 muestras. Cero ardor y rojeces mucho más calmadas.' },
+        { author: 'Gabriela P. • Caracas (Envío)', rating: '★★★★★', text: 'Llegó en 48 horas bien empacado. Ideal si tu piel reacciona a fórmulas pesadas.' }
+      ]
+    };
+
+    /* =======================================================================
+       FORMATO DE PRECIO MULTIMONEDA
+       ======================================================================= */
+    function formatPrice(usdAmount) {
+      const cfg = CURRENCY_CONFIG[currentCurrency];
+      const converted = usdAmount * cfg.rate;
+      const formattedNumber = converted.toLocaleString('es-VE', {
+        minimumFractionDigits: cfg.decimals,
+        maximumFractionDigits: cfg.decimals
+      });
+      return `${cfg.symbol}${formattedNumber}`;
+    }
+
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      document.querySelectorAll('.currency-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.currency === currency);
+      });
+      const labelEl = document.getElementById('currencyIndicatorLabel');
+      if (labelEl) labelEl.textContent = CURRENCY_CONFIG[currency].label;
+
+      renderCatalog(activeCatalogFilter);
+      if (quizStep === 4) renderQuizResult();
+      updateCartBadges();
+    }
+
+    /* =======================================================================
+       RENDERIZADO DEL CATÁLOGO CURADO
+       ======================================================================= */
+    let activeCatalogFilter = 'all';
+
+    function filterCatalog(filter, btnEl) {
+      activeCatalogFilter = filter;
+      document.querySelectorAll('#catalogo-curado .btn-lilac-pill').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderCatalog(filter);
+    }
+
+    function renderCatalog(filter) {
+      const grid = document.getElementById('catalogGrid');
+      const items = PRODUCTS.filter((p) => {
+        if (filter === 'all') return true;
+        if (filter === 'kit') return p.category === 'kit';
+        if (filter === 'humido') return p.badge.includes('Húmedo') || p.category === 'humido';
+        return true;
+      });
+
+      grid.innerHTML = items.map((prod) => `
+        <div class="col-md-6 col-lg-4">
+          <div class="k-card h-100 d-flex flex-column">
+            <div class="product-img-wrap">
+              <img src="${prod.image}" alt="${prod.name}" loading="lazy" />
+              <div class="position-absolute top-0 start-0 p-3 d-flex flex-wrap gap-1">
+                <span class="badge rounded-pill px-3 py-2" style="background: var(--purple-deep);">${prod.badge}</span>
+                <span class="badge rounded-pill px-2 py-2 bg-white text-dark border">${prod.stockLabel}</span>
+              </div>
+            </div>
+
+            <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+              <div>
+                <h3 class="h5 fw-bold mb-3" style="color: var(--purple-deep);">${prod.name}</h3>
+
+                <div class="d-flex flex-column gap-2 mb-3">
+                  <div class="meta-pill">
+                    <strong style="color: var(--purple-deep);">Ingrediente Estrella:</strong> ${prod.ingredient}
+                  </div>
+                  <div class="meta-pill">
+                    <strong style="color: var(--purple-deep);">Textura:</strong> ${prod.texture}
+                  </div>
+                  <div class="meta-pill">
+                    <strong style="color: var(--purple-deep);">Paso de Rutina:</strong> ${prod.step}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2" style="border-color: var(--border-lilac) !important;">
+                <div>
+                  <div class="fw-bold fs-5" style="color: var(--purple-deep);">${formatPrice(prod.priceUSD)}</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">${currentCurrency !== 'USD' ? `Ref: $${prod.priceUSD.toFixed(2)} USD` : 'Precio transparente'}</div>
+                </div>
+                <button type="button" class="btn btn-kbeauty-primary btn-sm px-3 py-2" onclick="addToCart('${prod.id}')">
+                  Añadir al pedido +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =======================================================================
+       QUIZ INTERACTIVO DE DIAGNÓSTICO DE PIEL (4 CLICS)
+       ======================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        step: 1,
+        question: '¿Cómo sientes tu piel al mediodía?',
+        options: [
+          'Grasa / Brillo en zona T',
+          'Seca o tirante',
+          'Mixta',
+          'Sensible / Con rojeces'
+        ]
+      },
+      {
+        step: 2,
+        question: '¿Cuál es tu prioridad principal hoy?',
+        options: [
+          'Acné y puntos negros',
+          'Manchas y marcas',
+          'Hidratación y efecto Glass Skin',
+          'Primeras líneas de expresión'
+        ]
+      },
+      {
+        step: 3,
+        question: '¿Cuál es tu nivel de experiencia?',
+        options: [
+          'Principiante: quiero algo rápido de 3 pasos',
+          'Intermedio/Avanzado: quiero potenciar mi rutina'
+        ]
+      },
+      {
+        step: 4,
+        question: '¿Dónde recibirás tu pedido?',
+        options: [
+          'San Cristóbal - Delivery / Retiro en Barrio Obrero',
+          'Resto de Venezuela - Envío Nacional'
+        ]
+      }
+    ];
+
+    let quizStep = 1;
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const labelEl = document.getElementById('quizStepLabel');
+      const pctEl = document.getElementById('quizProgressPercent');
+      const barEl = document.getElementById('quizProgressBar');
+      const areaEl = document.getElementById('quizDynamicArea');
+
+      if (quizStep <= 4) {
+        const q = QUIZ_QUESTIONS[quizStep - 1];
+        const percent = quizStep * 25;
+        labelEl.textContent = `Paso ${quizStep} de 4`;
+        pctEl.textContent = `${percent}%`;
+        barEl.style.width = `${percent}%`;
+
+        areaEl.innerHTML = `
+          <h3 class="h5 fw-bold mb-3" style="color: var(--purple-deep);">${q.question}</h3>
+          <div class="row g-3">
+            ${q.options.map((opt) => {
+              const isSelected = quizAnswers[quizStep] === opt;
+              return `
+                <div class="col-md-6">
+                  <button type="button" class="quiz-option-btn ${isSelected ? 'selected' : ''}" onclick="selectQuizOption(${quizStep}, '${opt.replace(/'/g, "\\'")}')">
+                    <span>${opt}</span>
+                    <i class="bi ${isSelected ? 'bi-check-circle-fill' : 'bi-arrow-right-circle'}"></i>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${quizStep > 1 ? `
+            <div class="mt-4">
+              <button type="button" class="btn btn-sm btn-lilac-pill px-3 py-2" onclick="goPrevQuizStep()">
+                <i class="bi bi-arrow-left me-1"></i>Pregunta anterior
+              </button>
+            </div>
+          ` : ''}
+        `;
+      } else {
+        renderQuizResult();
+      }
+    }
+
+    function selectQuizOption(step, optionText) {
+      quizAnswers[step] = optionText;
+      if (step < 4) {
+        quizStep = step + 1;
+      } else {
+        quizStep = 5;
+      }
+      renderQuiz();
+    }
+
+    function goPrevQuizStep() {
+      if (quizStep > 1) {
+        quizStep -= 1;
+        renderQuiz();
+      }
+    }
+
+    function getRecommendedKit() {
+      const p1 = quizAnswers[1] || '';
+      const p2 = quizAnswers[2] || '';
+      if (p1.includes('Grasa') || p1.includes('Sensible') || p2.includes('Acné')) {
+        return {
+          id: 'kit-calma-cero-brillo',
+          kitTitle: 'Kit Calma & Cero Brillo',
+          stepsText: 'Limpiador + Tónico Centella + Protector Solar',
+          baseUSD: 52.00
+        };
+      }
+      return {
+        id: 'kit-glass-skin-hidratacion',
+        kitTitle: 'Kit Glass Skin Luminosidad',
+        stepsText: 'Limpiador Suave + Esencia Hidratante + Protector Solar Fluido',
+        baseUSD: 55.00
+      };
+    }
+
+    function renderQuizResult() {
+      const labelEl = document.getElementById('quizStepLabel');
+      const pctEl = document.getElementById('quizProgressPercent');
+      const barEl = document.getElementById('quizProgressBar');
+      const areaEl = document.getElementById('quizDynamicArea');
+
+      labelEl.textContent = 'Diagnóstico Completado';
+      pctEl.textContent = '100%';
+      barEl.style.width = '100%';
+
+      const rec = getRecommendedKit();
+      const discountedUSD = Number((rec.baseUSD * 0.85).toFixed(2));
+
+      const summaryText = `Hola! Hice el Test de Piel en la web: Mediodía: ${quizAnswers[1] || '-'} | Prioridad: ${quizAnswers[2] || '-'} | Nivel: ${quizAnswers[3] || '-'} | Entrega: ${quizAnswers[4] || '-'}. Me interesa el ${rec.kitTitle} con 15% de ahorro + 2 muestras de regalo.`;
+      const waHref = `https://wa.me/5804247407957?text=${encodeURIComponent(summaryText)}`;
+
+      areaEl.innerHTML = `
+        <div class="p-4 rounded-4 bg-white border" style="border-color: rgba(109, 40, 217, 0.28) !important;">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="badge rounded-pill px-3 py-2" style="background: var(--purple-deep);">Oferta Dinámica Personalizada</span>
+            <span class="badge-lilac"><i class="bi bi-gift-fill"></i> Ahorra un 15% llevando el kit completo + 2 muestras de regalo</span>
+          </div>
+
+          <h3 class="h4 fw-bold mt-2 mb-1" style="color: var(--purple-deep);">${rec.kitTitle}</h3>
+          <p class="small text-muted mb-3">Incluye: <strong>${rec.stepsText}</strong> • Entrega: <strong>${quizAnswers[4] || 'San Cristóbal / Nacional'}</strong></p>
+
+          <div class="d-flex align-items-baseline gap-3 mb-4">
+            <span class="fs-3 fw-bold" style="color: var(--purple-deep);">${formatPrice(discountedUSD)}</span>
+            <span class="text-decoration-line-through text-muted small">${formatPrice(rec.baseUSD)}</span>
+          </div>
+
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <button type="button" class="btn btn-kbeauty-primary flex-grow-1" onclick="addCustomKitToCart('${rec.kitTitle}', ${discountedUSD})">
+              <i class="bi bi-bag-plus-fill me-2"></i>Agregar Kit al Carrito
+            </button>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-kbeauty-outline flex-grow-1">
+              <i class="bi bi-whatsapp me-2"></i>Enviar mi diagnóstico a una asesora por WhatsApp
+            </a>
+          </div>
+
+          <div class="mt-3">
+            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="color: var(--purple-vibrant);" onclick="resetQuiz()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Repetir diagnóstico
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetQuiz() {
+      quizStep = 1;
+      Object.keys(quizAnswers).forEach((k) => delete quizAnswers[k]);
+      renderQuiz();
+    }
+
+    /* =======================================================================
+       CARRITO DE COMPRAS Y CHECKOUT EN 1 PASO
+       ======================================================================= */
+    function addToCart(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((item) => item.id === prod.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, priceUSD: prod.priceUSD, qty: 1 });
+      }
+      updateCartBadges();
+      openCartModal();
+    }
+
+    function addCustomKitToCart(kitTitle, priceUSD) {
+      const id = 'custom-' + kitTitle.toLowerCase().replace(/\s+/g, '-');
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name: `${kitTitle} (-15% + 2 muestras)`, priceUSD, qty: 1 });
+      }
+      updateCartBadges();
+      openCartModal();
+    }
+
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartBadges();
+      renderCartModalBody();
+    }
+
+    function updateCartBadges() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const topCount = document.getElementById('topCartCount');
+      const stickyCount = document.getElementById('stickyCartCount');
+      if (topCount) topCount.textContent = totalQty;
+      if (stickyCount) stickyCount.textContent = totalQty;
+    }
+
+    function openCartModal() {
+      renderCartModalBody();
+      const modalEl = document.getElementById('cartModal');
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
+
+    function renderCartModalBody() {
+      const container = document.getElementById('cartItemsContainer');
+      const formWrapper = document.getElementById('checkoutFormWrapper');
+      const confirmBox = document.getElementById('orderConfirmationBox');
+      confirmBox.classList.add('d-none');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-4">
+            <i class="bi bi-bag-heart fs-1 mb-2 d-block" style="color: var(--purple-royal);"></i>
+            <p class="fw-bold mb-1" style="color: var(--purple-deep);">Tu carrito está vacío</p>
+            <p class="small text-muted mb-3">Añade un kit o producto del catálogo o completa tu Test de Piel.</p>
+            <a href="#catalogo-curado" class="btn btn-kbeauty-primary btn-sm" data-bs-dismiss="modal">Explorar Catálogo</a>
+          </div>
+        `;
+        formWrapper.classList.add('d-none');
+        return;
+      }
+
+      const subtotalUSD = cart.reduce((sum, item) => sum + item.priceUSD * item.qty, 0);
+
+      container.innerHTML = `
+        <div class="list-group list-group-flush mb-3">
+          ${cart.map((item, idx) => `
+            <div class="list-group-item px-0 d-flex align-items-center justify-content-between gap-2">
+              <div>
+                <div class="fw-bold small" style="color: var(--purple-deep);">${item.name}</div>
+                <div class="small text-muted">${formatPrice(item.priceUSD)} c/u • <span style="color: var(--purple-royal);">+ Muestras gratis</span></div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 28px; height: 28px; padding: 0;" onclick="changeCartQty(${idx}, -1)">-</button>
+                <span class="fw-bold small">${item.qty}</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 28px; height: 28px; padding: 0;" onclick="changeCartQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--lilac-tint);">
+          <span class="fw-bold" style="color: var(--purple-deep);">Total estimado (${currentCurrency}):</span>
+          <span class="fs-5 fw-bold" style="color: var(--purple-deep);">${formatPrice(subtotalUSD)}</span>
+        </div>
+      `;
+
+      formWrapper.classList.remove('d-none');
+    }
+
+    function submitOrderToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payment = document.getElementById('custPayment').value;
+      const subtotalUSD = cart.reduce((sum, item) => sum + item.priceUSD * item.qty, 0);
+
+      const itemsSummary = cart.map((i) => `- ${i.qty}x ${i.name} (${formatPrice(i.priceUSD * i.qty)})`).join('\n');
+      const msg = [
+        'Hola! Quiero confirmar mi pedido K-Beauty:',
+        itemsSummary,
+        `Total (${currentCurrency}): ${formatPrice(subtotalUSD)}`,
+        `Nombre: ${name}`,
+        `WhatsApp: ${phone}`,
+        `Ciudad/Dirección: ${address}`,
+        `Método de pago: ${payment}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/5804247407957?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      const confirmBox = document.getElementById('orderConfirmationBox');
+      confirmBox.classList.remove('d-none');
+      confirmBox.innerHTML = `
+        <strong>¡Pedido listo para enviar por WhatsApp!</strong> Se abrió el chat con <strong>+5804247407957</strong> con el resumen de tu compra y muestras gratis incluidas.
+      `;
+    }
+
+    /* =======================================================================
+       RESEÑAS POR TIPO DE PIEL + POLÍTICAS + SCROLL BARRA INFERIOR MÓVIL
+       ======================================================================= */
+    function filterReviews(skinType, btnEl) {
+      document.querySelectorAll('[data-skin]').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const row = document.getElementById('filteredReviewsRow');
+      const list = REVIEWS_BY_SKIN[skinType] || [];
+      row.innerHTML = list.map((rev) => `
+        <div class="col-md-6">
+          <div class="k-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-lilac">${skinType}</span>
+              <span style="color: #7c3aed; font-weight: 700;">${rev.rating}</span>
+            </div>
+            <p class="mb-2">"${rev.text}"</p>
+            <div class="small fw-bold" style="color: var(--purple-deep);">${rev.author}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPolicyModal(type) {
+      const titleEl = document.getElementById('policyModalTitle');
+      const bodyEl = document.getElementById('policyModalBody');
+      if (type === 'envios') {
+        titleEl.textContent = 'Políticas de Envío y Devolución';
+        bodyEl.innerHTML = `
+          <p><strong>San Cristóbal:</strong> Delivery el mismo día o retiro en Barrio Obrero. En caso de cualquier incidencia con el producto sellado, contáctanos de inmediato por WhatsApp.</p>
+          <p class="mb-0"><strong>Envíos Nacionales:</strong> Despachos diarios vía MRW, Zoom y Tealca con embalaje anti-impacto y reposición inmediata si ocurre algún daño durante el traslado.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Garantía de Autenticidad';
+        bodyEl.innerHTML = `
+          <p>Todos nuestros productos son 100% originales importados desde Corea del Sur, con códigos de lote verificables y fecha de vencimiento vigente mayor a 12 meses.</p>
+          <p class="mb-0">Cada pedido incluye guía AM/PM y muestras gratuitas de cortesía.</p>
+        `;
+      }
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('policyModal')).show();
+    }
+
+    function handleScrollStickyUI() {
+      const heroEl = document.querySelector('.hero-section');
+      const stickyBar = document.getElementById('stickyBottomBar');
+      const floatingStack = document.getElementById('floatingSocialStack');
+      if (!heroEl || !stickyBar || !floatingStack) return;
+
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      const passedHero = heroBottom < 40;
+
+      stickyBar.classList.toggle('visible', passedHero);
+      floatingStack.classList.toggle('bar-hidden', !passedHero);
+    }
+
+    /* =======================================================================
+       INICIALIZACIÓN
+       ======================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog('all');
+      renderQuiz();
+      filterReviews('Piel Grasa', document.querySelector('[data-skin="Piel Grasa"]'));
+      updateCartBadges();
+      window.addEventListener('scroll', handleScrollStickyUI, { passive: true });
+      handleScrollStickyUI();
+    });
+  </script>
+</body>
+</html>
